@@ -4,8 +4,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Wizard's Quill ✨</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>The Little Wizard's Quill ✨</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/quill.svg" type="image/svg+xml">
+<meta name="theme-color" content="#06091a">
 <style>
 :root {
   --midnight: #06091a;
@@ -24,12 +26,12 @@
   --glow:     rgba(245,200,66,0.15);
 }
 
-- { margin:0; padding:0; box-sizing:border-box; }
+* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
-background: var(–midnight);
-font-family: ‘Nunito’, sans-serif;
-color: var(–cream);
+background: var(--midnight);
+font-family: 'Nunito', sans-serif;
+color: var(--cream);
 min-height: 100vh;
 overflow-x: hidden;
 }
@@ -41,11 +43,11 @@ pointer-events: none; z-index:0; overflow:hidden;
 }
 .star {
 position: absolute; background: white; border-radius: 50%;
-animation: twinkle var(–d, 3s) var(–delay, 0s) infinite ease-in-out;
+animation: twinkle var(--d, 3s) var(--delay, 0s) infinite ease-in-out;
 }
 @keyframes twinkle {
-0%,100% { opacity: var(–min-op, 0.1); transform: scale(1); }
-50%      { opacity: var(–max-op, 0.9); transform: scale(1.4); }
+0%,100% { opacity: var(--min-op, 0.1); transform: scale(1); }
+50%      { opacity: var(--max-op, 0.9); transform: scale(1.4); }
 }
 
 /* ── PARTICLES ─────────────────────────────────────────── */
@@ -87,7 +89,7 @@ animation: pulseGlow 3s ease-in-out infinite;
 50%      { opacity:1;   transform: scale(1.1); }
 }
 h1.title {
-font-family: ‘Cinzel Decorative’, serif;
+font-family: 'Cinzel Decorative', serif;
 font-size: clamp(1.8rem, 5vw, 3.2rem);
 font-weight: 900;
 background: linear-gradient(135deg, #f5c842 0%, #fff8e1 40%, #f5c842 70%, #e8a020 100%);
@@ -97,9 +99,9 @@ letter-spacing: 0.05em;
 filter: drop-shadow(0 0 20px rgba(245,200,66,0.4));
 }
 .subtitle {
-font-family: ‘Cinzel’, serif;
+font-family: 'Cinzel', serif;
 font-size: 0.85rem;
-color: var(–silver);
+color: var(--silver);
 letter-spacing: 0.3em;
 text-transform: uppercase;
 margin-top: 0.4rem;
@@ -117,30 +119,30 @@ padding: 0.5rem 1rem 1.5rem;
 flex-wrap: wrap;
 }
 .nav-btn {
-font-family: ‘Cinzel’, serif;
+font-family: 'Cinzel', serif;
 font-size: 0.78rem;
 font-weight: 600;
 letter-spacing: 0.1em;
 padding: 0.6rem 1.2rem;
 border: 1.5px solid rgba(245,200,66,0.3);
 background: rgba(255,255,255,0.03);
-color: var(–silver);
+color: var(--silver);
 border-radius: 50px;
 cursor: pointer;
 transition: all 0.3s;
 display: flex; align-items: center; gap: 0.4rem;
 }
 .nav-btn:hover {
-border-color: var(–gold);
-color: var(–gold);
+border-color: var(--gold);
+color: var(--gold);
 background: rgba(245,200,66,0.08);
 transform: translateY(-2px);
 box-shadow: 0 4px 20px rgba(245,200,66,0.2);
 }
 .nav-btn.active {
 background: linear-gradient(135deg, rgba(245,200,66,0.2), rgba(232,160,32,0.15));
-border-color: var(–gold);
-color: var(–gold);
+border-color: var(--gold);
+color: var(--gold);
 box-shadow: 0 0 20px rgba(245,200,66,0.25), inset 0 0 10px rgba(245,200,66,0.05);
 }
 
@@ -172,22 +174,22 @@ margin-bottom: 1.5rem;
 
 /* ── SECTION TITLES ────────────────────────────────────── */
 .section-title {
-font-family: ‘Cinzel Decorative’, serif;
+font-family: 'Cinzel Decorative', serif;
 font-size: 1.3rem;
-color: var(–gold);
+color: var(--gold);
 margin-bottom: 0.4rem;
 display: flex; align-items: center; gap: 0.6rem;
 }
 .section-sub {
 font-size: 0.85rem;
-color: var(–silver);
+color: var(--silver);
 margin-bottom: 1.5rem;
 opacity: 0.8;
 }
 
 /* ── BUTTONS ───────────────────────────────────────────── */
 .btn {
-font-family: ‘Cinzel’, serif;
+font-family: 'Cinzel', serif;
 font-size: 0.85rem;
 font-weight: 700;
 letter-spacing: 0.1em;
@@ -199,23 +201,23 @@ transition: all 0.25s;
 display: inline-flex; align-items: center; gap: 0.5rem;
 }
 .btn-gold {
-background: linear-gradient(135deg, var(–gold), var(–gold2));
-color: var(–midnight);
+background: linear-gradient(135deg, var(--gold), var(--gold2));
+color: var(--midnight);
 box-shadow: 0 4px 20px rgba(245,200,66,0.35);
 }
 .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(245,200,66,0.5); filter: brightness(1.1); }
 .btn-outline {
 background: transparent;
 border: 1.5px solid rgba(245,200,66,0.4);
-color: var(–gold);
+color: var(--gold);
 }
-.btn-outline:hover { background: rgba(245,200,66,0.1); border-color: var(–gold); transform: translateY(-2px); }
+.btn-outline:hover { background: rgba(245,200,66,0.1); border-color: var(--gold); transform: translateY(-2px); }
 .btn-ghost {
 background: rgba(255,255,255,0.06);
-color: var(–silver);
+color: var(--silver);
 border: 1px solid rgba(255,255,255,0.1);
 }
-.btn-ghost:hover { background: rgba(255,255,255,0.1); color: var(–cream); }
+.btn-ghost:hover { background: rgba(255,255,255,0.1); color: var(--cream); }
 
 /* ── INPUTS ────────────────────────────────────────────── */
 input[type=text], textarea, select {
@@ -223,18 +225,18 @@ width: 100%;
 background: rgba(255,255,255,0.04);
 border: 1.5px solid rgba(245,200,66,0.2);
 border-radius: 12px;
-color: var(–cream);
-font-family: ‘Nunito’, sans-serif;
+color: var(--cream);
+font-family: 'Nunito', sans-serif;
 font-size: 1rem;
 padding: 0.8rem 1rem;
 outline: none;
 transition: border-color 0.25s, box-shadow 0.25s;
 }
 input[type=text]:focus, textarea:focus, select:focus {
-border-color: var(–gold);
+border-color: var(--gold);
 box-shadow: 0 0 0 3px rgba(245,200,66,0.1);
 }
-select option { background: var(–deep); color: var(–cream); }
+select option { background: var(--deep); color: var(--cream); }
 textarea { resize: vertical; min-height: 80px; }
 
 /* ────────────────────────────────────────────────────────
@@ -257,11 +259,11 @@ text-align: center;
 transition: all 0.25s;
 background: rgba(255,255,255,0.02);
 }
-.theme-card:hover { border-color: var(–gold); transform: translateY(-3px); background: rgba(245,200,66,0.06); }
-.theme-card.selected { border-color: var(–gold); background: rgba(245,200,66,0.12); box-shadow: 0 0 20px rgba(245,200,66,0.2); }
+.theme-card:hover { border-color: var(--gold); transform: translateY(-3px); background: rgba(245,200,66,0.06); }
+.theme-card.selected { border-color: var(--gold); background: rgba(245,200,66,0.12); box-shadow: 0 0 20px rgba(245,200,66,0.2); }
 .theme-card .emoji { font-size: 2rem; display:block; margin-bottom:0.4rem; }
-.theme-card .name { font-family:‘Cinzel’,serif; font-size:0.75rem; letter-spacing:0.1em; color:var(–gold); }
-.theme-card .desc { font-size: 0.72rem; color: var(–silver); margin-top:0.2rem; opacity:0.7; }
+.theme-card .name { font-family:'Cinzel',serif; font-size:0.75rem; letter-spacing:0.1em; color:var(--gold); }
+.theme-card .desc { font-size: 0.72rem; color: var(--silver); margin-top:0.2rem; opacity:0.7; }
 
 .keywords-grid {
 display: flex; flex-wrap: wrap; gap: 0.5rem;
@@ -285,15 +287,15 @@ display:none;
 margin-top: 1.5rem;
 }
 .story-text {
-font-family: ‘Lora’, serif;
+font-family: 'Lora', serif;
 font-size: 1.05rem;
 line-height: 1.9;
-color: var(–cream);
+color: var(--cream);
 }
 .story-title-display {
-font-family: ‘Cinzel Decorative’, serif;
+font-family: 'Cinzel Decorative', serif;
 font-size: 1.3rem;
-color: var(–gold);
+color: var(--gold);
 text-align: center;
 margin-bottom: 1.2rem;
 text-shadow: 0 0 20px rgba(245,200,66,0.4);
@@ -304,11 +306,11 @@ text-shadow: 0 0 20px rgba(245,200,66,0.4);
 .generating {
 display:flex; align-items:center; justify-content:center;
 gap: 0.8rem; padding: 2rem;
-font-family: ‘Cinzel’, serif; color: var(–gold); font-size:0.9rem; letter-spacing:0.1em;
+font-family: 'Cinzel', serif; color: var(--gold); font-size:0.9rem; letter-spacing:0.1em;
 }
 .gen-dots span {
 display:inline-block; width:8px; height:8px;
-border-radius:50%; background:var(–gold);
+border-radius:50%; background:var(--gold);
 animation: bounce 1.2s infinite ease-in-out;
 }
 .gen-dots span:nth-child(2) { animation-delay:0.2s; }
@@ -332,19 +334,19 @@ display: flex; align-items: center; gap: 1rem;
 }
 .story-card:hover { border-color: rgba(245,200,66,0.4); background: rgba(245,200,66,0.04); transform: translateX(6px); }
 .story-card .sc-icon { font-size: 2.5rem; flex-shrink:0; }
-.story-card .sc-info .sc-title { font-family:‘Cinzel’,serif; font-size:1rem; color:var(–cream); margin-bottom:0.3rem; }
-.story-card .sc-info .sc-desc { font-size:0.82rem; color:var(–silver); opacity:0.8; }
+.story-card .sc-info .sc-title { font-family:'Cinzel',serif; font-size:1rem; color:var(--cream); margin-bottom:0.3rem; }
+.story-card .sc-info .sc-desc { font-size:0.82rem; color:var(--silver); opacity:0.8; }
 .diff-badge {
 padding: 0.2rem 0.6rem; border-radius:50px; font-size:0.7rem; font-weight:700;
 margin-left: auto; flex-shrink:0;
 }
 .diff-easy   { background:rgba(46,216,195,0.2); color:#2ed8c3; border:1px solid rgba(46,216,195,0.3); }
-.diff-medium { background:rgba(245,200,66,0.2); color:var(–gold); border:1px solid rgba(245,200,66,0.3); }
-.diff-hard   { background:rgba(232,93,138,0.2); color:var(–rose); border:1px solid rgba(232,93,138,0.3); }
+.diff-medium { background:rgba(245,200,66,0.2); color:var(--gold); border:1px solid rgba(245,200,66,0.3); }
+.diff-hard   { background:rgba(232,93,138,0.2); color:var(--rose); border:1px solid rgba(232,93,138,0.3); }
 
 #story-reader { display:none; }
-.reader-title { font-family:‘Cinzel Decorative’,serif; font-size:1.4rem; color:var(–gold); text-align:center; margin-bottom:1.5rem; }
-.reader-text { font-family:‘Lora’,serif; font-size:1.05rem; line-height:1.9; color:var(–cream); }
+.reader-title { font-family:'Cinzel Decorative',serif; font-size:1.4rem; color:var(--gold); text-align:center; margin-bottom:1.5rem; }
+.reader-text { font-family:'Lora',serif; font-size:1.05rem; line-height:1.9; color:var(--cream); }
 .reader-text p { margin-bottom:1rem; }
 
 /* progress bar */
@@ -353,7 +355,7 @@ height: 4px; background: rgba(255,255,255,0.08);
 border-radius: 50px; margin-bottom: 1.5rem; overflow:hidden;
 }
 .reading-bar {
-height:100%; background:linear-gradient(90deg,var(–gold),var(–rose));
+height:100%; background:linear-gradient(90deg,var(--gold),var(--rose));
 border-radius:50px; transition: width 1s;
 width: 0%;
 }
@@ -373,14 +375,14 @@ padding: 0.8rem;
 border: 1.5px solid rgba(255,255,255,0.1);
 border-radius:12px;
 background:rgba(255,255,255,0.03);
-color:var(–silver);
+color:var(--silver);
 cursor:pointer;
 text-align:center;
 transition:all 0.2s;
 font-size:0.85rem;
 }
 .cat-btn .cat-emoji { font-size:1.5rem; display:block; margin-bottom:0.3rem; }
-.cat-btn:hover, .cat-btn.selected { border-color:var(–gold); background:rgba(245,200,66,0.1); color:var(–gold); }
+.cat-btn:hover, .cat-btn.selected { border-color:var(--gold); background:rgba(245,200,66,0.1); color:var(--gold); }
 
 .word-grid-wrap {
 overflow-x: auto;
@@ -394,17 +396,17 @@ margin: 0 auto;
 .grid-cell {
 width: 32px; height: 32px;
 display:flex; align-items:center; justify-content:center;
-font-family:‘Cinzel’,serif; font-size:0.85rem; font-weight:700;
+font-family:'Cinzel',serif; font-size:0.85rem; font-weight:700;
 border: 1px solid rgba(245,200,66,0.1);
 border-radius: 6px;
 background: rgba(255,255,255,0.03);
 cursor:pointer;
 transition:all 0.15s;
 user-select:none;
-color:var(–silver);
+color:var(--silver);
 }
-.grid-cell:hover { background:rgba(245,200,66,0.1); border-color:rgba(245,200,66,0.3); color:var(–gold); }
-.grid-cell.selected { background:rgba(245,200,66,0.25); border-color:var(–gold); color:var(–cream); }
+.grid-cell:hover { background:rgba(245,200,66,0.1); border-color:rgba(245,200,66,0.3); color:var(--gold); }
+.grid-cell.selected { background:rgba(245,200,66,0.25); border-color:var(--gold); color:var(--cream); }
 .grid-cell.found { background:rgba(46,216,195,0.2); border-color:#2ed8c3; color:#2ed8c3; }
 
 .word-bank {
@@ -412,7 +414,7 @@ display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0;
 }
 .word-tag {
 padding:0.3rem 0.8rem; border-radius:50px;
-font-family:‘Cinzel’,serif; font-size:0.75rem; font-weight:600;
+font-family:'Cinzel',serif; font-size:0.75rem; font-weight:600;
 background:rgba(74,63,143,0.4); border:1px solid rgba(122,94,167,0.4);
 color:#c4b5fd;
 transition:all 0.3s;
@@ -427,9 +429,9 @@ display:flex; align-items:center; justify-content:space-between;
 padding:0.75rem 1rem;
 background:rgba(255,255,255,0.03); border-radius:12px;
 margin-bottom:1rem;
-font-family:‘Cinzel’,serif; font-size:0.85rem;
+font-family:'Cinzel',serif; font-size:0.85rem;
 }
-.score-num { color:var(–gold); font-size:1.3rem; font-weight:700; }
+.score-num { color:var(--gold); font-size:1.3rem; font-weight:700; }
 
 /* ────────────────────────────────────────────────────────
 MODE 4: DRAWING STUDIO
@@ -466,7 +468,7 @@ outline:none; cursor:pointer;
 }
 .size-slider::-webkit-slider-thumb {
 -webkit-appearance:none; width:16px; height:16px;
-border-radius:50%; background:var(–gold); cursor:pointer;
+border-radius:50%; background:var(--gold); cursor:pointer;
 box-shadow:0 0 6px rgba(245,200,66,0.5);
 }
 
@@ -478,7 +480,7 @@ display:none;
 .win-screen.show { display:block; animation:fadeIn 0.5s ease; }
 .win-stars { font-size:3rem; animation:bounce2 0.5s ease; }
 @keyframes bounce2 { 0%{transform:scale(0)} 70%{transform:scale(1.3)} 100%{transform:scale(1)} }
-.win-title { font-family:‘Cinzel Decorative’,serif; font-size:1.8rem; color:var(–gold); margin:0.5rem 0; }
+.win-title { font-family:'Cinzel Decorative',serif; font-size:1.8rem; color:var(--gold); margin:0.5rem 0; }
 
 /* ── MOBILE ────────────────────────────────────────────── */
 @media(max-width:600px) {
@@ -526,6 +528,7 @@ body.light-mode .theme-card.selected { background: rgba(245,200,66,0.2); }
 body.light-mode .story-card { background: rgba(255,255,255,0.55); border-color: rgba(139,100,20,0.12); }
 body.light-mode .story-card:hover { background: rgba(245,200,66,0.1); }
 body.light-mode .grid-cell { background: rgba(255,255,255,0.75); color: #3a2a5e; border-color: rgba(139,100,20,0.15); }
+body.light-mode .grid-cell.found { background: #ceefe5; color: #136354; border-color: #136354; }
 body.light-mode .grid-cell:hover { background: rgba(245,200,66,0.15); color: #1a1a3e; }
 body.light-mode .grid-cell.selected { background: rgba(245,200,66,0.3); border-color: var(--gold2); color: #1a1a3e; }
 body.light-mode .score-display { background: rgba(0,0,0,0.04); }
@@ -540,6 +543,19 @@ body.light-mode .cat-btn:hover,
 body.light-mode .cat-btn.selected { background: rgba(245,200,66,0.15); color: var(--gold2); }
 body.light-mode .sc-info .sc-title { color: #1a1a3e; }
 body.light-mode .reader-title { color: var(--gold2); }
+
+#word-grid { width: min(100%, var(--grid-max, 480px)); gap: clamp(1px, .6vw, 3px); touch-action: none; }
+.grid-cell { width: 100%; height: auto; aspect-ratio: 1; min-width: 0; padding: 0; font-size: clamp(.6rem, 2.3vw, .85rem); }
+.grid-cell:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+.saved-story-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; }
+.saved-story-row .story-card { text-align: left; min-width: 0; width: 100%; }
+.saved-story-row button:last-child { padding-inline: .65rem; }
+#story-notice, #library-notice, .privacy-note { line-height: 1.45; margin-block: .65rem; font-size: .9rem; }
+#draw-canvas { aspect-ratio: 3 / 2; }
+@media (max-width: 600px) {
+  .word-grid-wrap { margin-inline: -.55rem; }
+  input[type=text] { font-size: 1rem; }
+}
 </style>
 
 </head>
@@ -552,7 +568,7 @@ body.light-mode .reader-title { color: var(--gold2); }
     <div class="logo-wrap">
       <div class="logo-glow"></div>
       <span class="quill-icon">🪄</span>
-      <h1 class="title">The Wizard's Quill</h1>
+      <h1 class="title">The Little Wizard's Quill</h1>
       <div class="subtitle">✦ A Magical Reading &amp; Writing Adventure ✦</div>
     </div>
   </header>
@@ -567,7 +583,6 @@ body.light-mode .reader-title { color: var(--gold2); }
 
   <main>
 
-```
 <!-- ══════════════════════════════════════════
      PANEL 1: STORY FORGE
 ═══════════════════════════════════════════ -->
@@ -600,7 +615,8 @@ body.light-mode .reader-title { color: var(--gold2); }
     </div>
 
     <label style="font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:0.1em;color:var(--silver);display:block;margin-bottom:0.5rem;">HERO'S NAME</label>
-    <input type="text" id="hero-name" placeholder="Enter your hero's name..." maxlength="20">
+    <input type="text" id="hero-name" aria-label="Invented hero name" placeholder="Make up a hero name…" maxlength="20" autocomplete="off" spellcheck="false">
+    <p class="privacy-note">Use an invented nickname, not a real name. Only the theme and selected magic words go to the story service. Saved stories stay in this browser. <a href="/privacy.html">Privacy notes</a></p>
 
     <label style="font-family:'Cinzel',serif;font-size:0.8rem;letter-spacing:0.1em;color:var(--silver);display:block;margin:1rem 0 0.5rem;">MAGIC WORDS <span style="font-size:0.7rem;opacity:0.6">(click to add)</span></label>
     <div class="keywords-grid" id="keyword-chips">
@@ -617,12 +633,13 @@ body.light-mode .reader-title { color: var(--gold2); }
     </div>
 
     <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.5rem;">
-      <button class="btn btn-gold" onclick="forgeStory()">🪄 Forge My Story!</button>
+      <button class="btn btn-gold" id="forge-button" onclick="forgeStory()">🪄 Forge My Story!</button>
       <button class="btn btn-ghost" onclick="clearForge()">✕ Clear</button>
     </div>
   </div>
 
   <div id="story-output" class="glass">
+    <p id="story-notice" role="status" hidden></p>
     <div id="story-generating" class="generating" style="display:none;">
       <span>⚗️ Brewing your story</span>
       <div class="gen-dots"><span></span><span></span><span></span></div>
@@ -632,8 +649,8 @@ body.light-mode .reader-title { color: var(--gold2); }
       <div id="story-text-out" class="story-text"></div>
       <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1.5rem;">
         <button class="btn btn-gold" onclick="forgeStory()">🔄 Forge Another!</button>
-        <button class="btn btn-outline" onclick="copyStory()">📋 Copy Story</button>
-        <button class="btn btn-ghost" onclick="saveStory()">💾 Save to Library</button>
+        <button class="btn btn-outline" onclick="copyStory(this)">📋 Copy Story</button>
+        <button class="btn btn-ghost" onclick="saveStory(this)">💾 Save to Library</button>
       </div>
     </div>
   </div>
@@ -647,7 +664,7 @@ body.light-mode .reader-title { color: var(--gold2); }
     <div class="section-title">📚 Story Library</div>
     <div class="section-sub">Choose a magical tale to explore — and find all the hidden words!</div>
 
-    <div class="story-cards" id="story-cards-list"></div>
+    <p id="library-notice" role="status" hidden></p><div class="story-cards" id="story-cards-list"></div>
   </div>
 
   <div id="story-reader" class="glass">
@@ -759,7 +776,6 @@ body.light-mode .reader-title { color: var(--gold2); }
     </div>
   </div>
 </div>
-```
 
   </main>
 </div>
@@ -813,7 +829,11 @@ function showPanel(name){
   const btn=document.getElementById('nav-'+name);
   const r=btn.getBoundingClientRect();
   spawnParticles(r.left+r.width/2, r.top+r.height/2, 4);
-  if(name==='library') initLibrary();
+  if(name==='library'){
+    closeReader();
+    showNotice('library-notice');
+    initLibrary();
+  }
 }
 
 // ════════════════════════════════════════════════════════
@@ -838,158 +858,158 @@ function toggleKeyword(el,kw){
 }
 
 function clearForge(){
+  cancelForge();
   selectedKeywords=[];
   document.querySelectorAll('.keyword-chip').forEach(c=>c.classList.remove('active'));
   document.getElementById('hero-name').value='';
   document.getElementById('story-output').style.display='none';
 }
 
-const STORIES={
-  adventure:{
-    titles:["The Quest for the Golden Compass","A Hero's Impossible Journey","The Champion of the Fallen Kingdom"],
-    openings:[
-      "The sun had barely risen when {hero} strapped on their worn leather boots and stepped out into the cool morning air.",
-      "Nobody in the village believed {hero} could do it. They said the quest was impossible. They were wrong.",
-      "For {hero}, adventure began the moment they found the mysterious map hidden beneath the old oak tree.",
-    ],
-    middles:[
-      "Deep in the {kw1} where ancient magic still whispered through the leaves, {hero} encountered a challenge that would test every ounce of their courage.",
-      "The path led straight to the heart of the {kw1}, where the legendary {kw2} waited — guarded by trials no ordinary soul could survive.",
-      "With only a {kw2} and a fierce determination, {hero} pressed forward into the unknown shadows of the {kw1}.",
-    ],
-    endings:[
-      "By the time {hero} returned home, the stars were blazing overhead — and the {kw3} gleamed in their hands, proof that even impossible dreams can come true.",
-      "The village cheered when {hero} emerged from the {kw1} victorious. The legend of their courage would be told for a thousand years.",
-      "As {hero} sat beneath the {kw3} sky that night, they knew that every hardship had been worth it. True heroes are not born — they are forged.",
-    ]
-  },
-  mystery:{
-    titles:["The Disappearing Star","The Secret of the Hollow Tower","Shadows in the Enchanted Fog"],
-    openings:[
-      "Something was very wrong in the kingdom. {hero} could feel it from the moment they woke to find the {kw1} had vanished.",
-      "It began with a single clue: a note slipped under {hero}'s door reading 'Find the truth before midnight.'",
-      "Everyone in town had a theory. Only {hero} had the sharp eyes to notice what others had missed — the {kw1} was not where it should be.",
-    ],
-    middles:[
-      "Every clue led deeper into the mystery: the glowing {kw2}, the locked gate with no key, the strange figure cloaked in {kw3}.",
-      "{hero} followed the trail of evidence through the shadowy corridors, piecing together the puzzle that involved a stolen {kw2} and a very suspicious {kw3}.",
-      "The mystery deepened when {hero} discovered that the {kw2} left behind at every scene was not accidental — it was a message meant only for them.",
-    ],
-    endings:[
-      "As the clock struck midnight, {hero} revealed the solution — stunning everyone who had doubted them. The {kw3} was returned and the mystery finally put to rest.",
-      "The truth was more surprising than anything {hero} had imagined. But with clever thinking and a courageous heart, justice prevailed.",
-      "With the mystery solved and the culprit caught, {hero} smiled quietly to themselves. The greatest adventures, they had learned, often began with a single question.",
-    ]
-  },
-  fantasy:{
-    titles:["The Last Spell of the Ancient Realm","Rider of the Starborn Dragon","The Kingdom Between Two Moons"],
-    openings:[
-      "In a world where the {kw1} sang ancient magic at dawn, there lived a young soul named {hero} who dared to dream of flying.",
-      "{hero} had always known they were different. The {kw1} bloomed wherever they walked and animals whispered secrets only they could hear.",
-      "The prophecy was clear: when the {kw1} turns to starlight, the chosen one will rise. That chosen one was {hero}.",
-    ],
-    middles:[
-      "The great {kw2} descended from the clouds, breathing {kw3} as gently as a summer breeze — and chose {hero} as its companion.",
-      "Armed with only their wits and a {kw2} imbued with ancient {kw3}, {hero} crossed three enchanted kingdoms to reach the Realm of Starlight.",
-      "The {kw2} temple had been sealed for a thousand years. {hero} alone possessed the gift to open it — a heart full of kindness and a soul bright as {kw3}.",
-    ],
-    endings:[
-      "As the magic settled and the world was restored to balance, {hero} stood at the peak of the Crystal Mountain — the greatest mage the realm had ever known.",
-      "The land healed, the darkness retreated, and the {kw3} shone once more over a kingdom at peace. {hero} had saved them all.",
-      "They say that to this day, if you walk through an enchanted {kw2} forest on a moonlit night, you can still hear the echo of {hero}'s legendary spell.",
-    ]
-  },
-  friendship:{
-    titles:["The Bond That Moved Mountains","A Friend for Every Season","When Stars Choose Their Companions"],
-    openings:[
-      "{hero} never expected to find a best friend in the most unlikely place — curled up beneath the old {kw1} at the edge of the meadow.",
-      "On the first day in a strange new town, {hero} felt completely alone. Then came the moment that changed everything: a smile from a stranger near the {kw1}.",
-      "True friendship, {hero} would learn, often arrives when you least expect it — disguised as a {kw1} and a tiny bit of magic.",
-    ],
-    middles:[
-      "Together, {hero} and their new companion braved the towering {kw2} and discovered the secret of the glowing {kw3} that lit up the whole valley.",
-      "The journey was never meant to be traveled alone. With their friend at their side, {hero} found the courage to face the roaring {kw2} and the mystery of the lost {kw3}.",
-      "They built a hideaway near the {kw2}, decorated it with {kw3}, and made a promise that no distance or difficulty would ever break their bond.",
-    ],
-    endings:[
-      "Years later, {hero} would say that the greatest magic they ever discovered had nothing to do with spells or potions. It was the simple miracle of a true friend.",
-      "The adventure ended where it began — under the stars — with {hero} and their friend side by side, knowing that together they could face anything.",
-      "Some journeys change the whole world. Others just change you. This one, for {hero}, changed everything that mattered most.",
-    ]
-  }
+const MAGIC_WORDS=['dragon','castle','moonlight','crystal','forest','potion','wizard','ocean','phoenix','treasure'];
+const FALLBACK={
+  adventure:['The Pocket-Sized Map','Quillkin found a tiny map rolled up inside a teacup.','It led to a picnic that everyone in the village had helped to make.'],
+  mystery:['The Missing Song','One morning the garden birds forgot the tune they usually sang for Quillkin.','The tune had been hiding in a sleepy snail’s hum. Soon the whole garden was singing it again.'],
+  fantasy:['The Pocket of Starlight','Quillkin found a warm little star nestled in a mitten.','They hung it above the door, where its light helped every traveler find the way home.'],
+  friendship:['Room on the Blanket','Quillkin spread a small blanket under the evening sky.','One new friend brought berries, another brought a story, and soon there was just enough room for everyone.']
 };
+let generation=null;
+let currentStory=null;
+const pickRand=arr=>arr[Math.floor(Math.random()*arr.length)];
+const byId=id=>document.getElementById(id);
 
-function pickRand(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function showNotice(id,message=''){
+  const el=byId(id);
+  el.textContent=message;
+  el.hidden=!message;
+}
 
-async function generateStory(userPrompt) {
-  const response = await fetch("/api/story", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ userPrompt })
+function renderText(container,text){
+  container.replaceChildren();
+  for(const line of text.split(/\n+/).map(line=>line.trim()).filter(Boolean)){
+    const p=document.createElement('p');
+    p.textContent=line;
+    container.appendChild(p);
+  }
+}
+
+function cancelForge(){
+  generation?.abort();
+  generation=null;
+  currentStory=null;
+  byId('forge-button').disabled=false;
+  byId('story-generating').style.display='none';
+  byId('story-result').style.display='none';
+  showNotice('story-notice');
+}
+
+async function generateStory(theme,keywords,signal){
+  const response=await fetch('/api/story',{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({theme,keywords}),signal
   });
-
-  if (!response.ok) throw new Error("Story spell failed. Try again.");
-
-  const data = await response.json();
+  if(!response.ok){
+    const error=new Error('AI unavailable');
+    error.status=response.status;
+    throw error;
+  }
+  const data=await response.json();
+  if(typeof data?.story!=='string'||!data.story.trim()||data.story.length>1500) throw new Error('Incomplete story');
   return data.story;
 }
 
 async function forgeStory(){
-  const heroRaw=document.getElementById('hero-name').value.trim();
-  const hero = heroRaw || pickRand(['Ember','Finn','Luna','Zara','Kai','Mira','Atlas','Sage']);
-  const kws=[...selectedKeywords];
-  while(kws.length<5) kws.push(pickRand(['dragon','castle','moonlight','crystal','forest','potion','wizard','ocean','phoenix','treasure']));
-
-  const theme=STORIES[selectedTheme];
-  const title=pickRand(theme.titles);
-
-  const output=document.getElementById('story-output');
-  const generating=document.getElementById('story-generating');
-  const result=document.getElementById('story-result');
-
+  if(generation) return;
+  const controller=new AbortController();
+  generation=controller;
+  currentStory=null;
+  const name=byId('hero-name').value.trim();
+  const hero=/^\p{L}[\p{L}\p{M}’'-]{0,19}$/u.test(name) ? name : pickRand(['Ember','Finn','Luna','Zara','Kai','Mira','Atlas','Sage']);
+  const theme=selectedTheme;
+  const words=selectedKeywords.slice(0,3);
+  while(words.length<3) words.push(pickRand(MAGIC_WORDS.filter(word=>!words.includes(word))));
+  const [title,opening,ending]=FALLBACK[theme];
+  const output=byId('story-output');
+  const generating=byId('story-generating');
+  const result=byId('story-result');
+  byId('forge-button').disabled=true;
   output.style.display='block';
   generating.style.display='flex';
   result.style.display='none';
+  showNotice('story-notice');
   output.scrollIntoView({behavior:'smooth',block:'start'});
+  let story,notice;
+  const timer=setTimeout(()=>controller.abort(),10000);
+  try{
+    story=await generateStory(theme,words,controller.signal);
+  }catch(error){
+    if(generation!==controller) return;
+    story=[opening,'On the way, Quillkin spotted three little sketches: '+words.join(', ')+'.',ending].join('\n');
+    notice=error.status===429 ? 'The AI is busy. Here’s a built-in story while you wait.' :
+      navigator.onLine ? 'The AI couldn’t finish this time. Here’s a built-in story.' : 'You’re offline. Here’s a built-in story.';
+  }finally{
+    clearTimeout(timer);
+    if(generation===controller){
+      generation=null;
+      generating.style.display='none';
+      byId('forge-button').disabled=false;
+    }
+  }
+  if(!story) return;
+  currentStory={title,text:story.replace(/\bQuillkin\b/gi,()=>hero),theme};
+  byId('story-title-out').textContent=title;
+  renderText(byId('story-text-out'),currentStory.text);
+  showNotice('story-notice',notice);
+  result.style.display='block';
+  spawnParticles(window.innerWidth/2,200,12);
+}
 
-  const userPrompt = `A ${selectedTheme} story about ${hero} involving ${kws.slice(0,3).join(', ')}`;
-
-  try {
-    const storyText = await generateStory(userPrompt);
-    generating.style.display='none';
-    document.getElementById('story-title-out').textContent=title;
-    document.getElementById('story-text-out').innerHTML=
-      storyText.split('\n').filter(p=>p.trim()).map(p=>`<p>${p}</p>`).join('');
-    result.style.display='block';
-    spawnParticles(window.innerWidth/2, 200, 12);
-  } catch(err) {
-    generating.style.display='none';
-    document.getElementById('story-title-out').textContent=title;
-    document.getElementById('story-text-out').innerHTML=`<p>The magic faded... (${err.message})</p>`;
-    result.style.display='block';
+async function copyStory(btn){
+  if(!currentStory) return;
+  try{
+    await navigator.clipboard.writeText(currentStory.title+'\n\n'+currentStory.text);
+    showNotice('story-notice','Story copied.');
+  }catch{
+    showNotice('story-notice','Couldn’t copy automatically. You can select the story and copy it.');
   }
 }
 
-function copyStory(){
-  const title=document.getElementById('story-title-out').textContent;
-  const text=document.getElementById('story-text-out').innerText;
-  navigator.clipboard.writeText(title+'\n\n'+text).then(()=>{
-    const btn=event.target; const orig=btn.innerHTML;
-    btn.innerHTML='✅ Copied!'; btn.disabled=true;
-    setTimeout(()=>{btn.innerHTML=orig;btn.disabled=false;},2000);
-  });
+function getSavedStories(){
+  try{
+    const saved=JSON.parse(localStorage.getItem('wq-saved-stories')||'[]');
+    if(!Array.isArray(saved)) return [];
+    return saved.filter(s=>s&&typeof s.title==='string'&&typeof s.text==='string').slice(0,20);
+  }catch{return [];}
 }
 
-function saveStory(){
-  const title=document.getElementById('story-title-out').textContent;
-  const text=document.getElementById('story-text-out').innerHTML;
+function saveStory(btn){
+  if(!currentStory) return;
+  const {title,text,theme}=currentStory;
   const icons={adventure:'⚔️',mystery:'🔮',fantasy:'🐉',friendship:'🌟'};
-  const saved=JSON.parse(localStorage.getItem('wq-saved-stories')||'[]');
-  saved.unshift({title,text,icon:icons[selectedTheme]||'✨',date:Date.now()});
-  localStorage.setItem('wq-saved-stories',JSON.stringify(saved.slice(0,20)));
-  const btn=event.target; btn.innerHTML='✅ Saved!'; btn.disabled=true;
-  spawnParticles(btn.getBoundingClientRect().left+30, btn.getBoundingClientRect().top, 8);
-  setTimeout(()=>{btn.innerHTML='💾 Save to Library';btn.disabled=false;},2000);
+  const saved=getSavedStories();
+  if(saved.some(s=>s.plain&&s.title===title&&s.text===text)){
+    showNotice('story-notice','This story is already in your library.');
+    return;
+  }
+  try{
+    saved.unshift({title,text,plain:true,icon:icons[theme]||'✨',date:Date.now()});
+    localStorage.setItem('wq-saved-stories',JSON.stringify(saved.slice(0,20)));
+    showNotice('story-notice','Saved to your library.');
+  }catch{
+    showNotice('story-notice','This browser couldn’t save your story. You can still copy it.');
+  }
+}
+
+function deleteSavedStory(index){
+  const saved=getSavedStories();
+  if(!saved[index]) return;
+  saved.splice(index,1);
+  try{
+    localStorage.setItem('wq-saved-stories',JSON.stringify(saved));
+    initLibrary();
+    showNotice('library-notice','Story deleted from this browser.');
+  }catch{
+    showNotice('library-notice','This browser couldn’t delete the story.');
+  }
 }
 
 // ════════════════════════════════════════════════════════
@@ -1161,25 +1181,28 @@ function initLibrary(){
   const list=document.getElementById('story-cards-list');
   list.innerHTML='';
 
-  const saved=JSON.parse(localStorage.getItem('wq-saved-stories')||'[]');
+  const saved=getSavedStories();
   if(saved.length>0){
     const h=document.createElement('div');
     h.style.cssText='font-family:"Cinzel",serif;font-size:0.78rem;letter-spacing:0.12em;color:var(--gold);margin-bottom:0.6rem;';
     h.textContent='✨ MY STORIES';
     list.appendChild(h);
     saved.forEach((s,i)=>{
-      const div=document.createElement('div');
-      div.className='story-card';
-      div.onclick=()=>openSavedStory(i);
-      div.innerHTML=`
-        <div class="sc-icon">${s.icon}</div>
-        <div class="sc-info">
-          <div class="sc-title">${s.title}</div>
-          <div class="sc-desc">Your forged story · ${new Date(s.date).toLocaleDateString()}</div>
-        </div>
-        <span class="diff-badge" style="background:rgba(122,94,167,0.2);color:#c4b5fd;border:1px solid rgba(122,94,167,0.35);">mine</span>
-      `;
-      list.appendChild(div);
+      const row=document.createElement('div');
+      row.className='saved-story-row';
+      const card=document.createElement('button');
+      card.type='button';
+      card.className='story-card';
+      card.textContent=(s.icon||'✨')+' '+s.title;
+      card.onclick=()=>openSavedStory(i);
+      const remove=document.createElement('button');
+      remove.type='button';
+      remove.className='btn btn-ghost';
+      remove.textContent='Delete';
+      remove.setAttribute('aria-label','Delete '+s.title);
+      remove.onclick=()=>deleteSavedStory(i);
+      row.append(card,remove);
+      list.appendChild(row);
     });
     const divider=document.createElement('div');
     divider.style.cssText='font-family:"Cinzel",serif;font-size:0.78rem;letter-spacing:0.12em;color:var(--silver);margin:1rem 0 0.6rem;opacity:0.7;';
@@ -1204,13 +1227,14 @@ function initLibrary(){
 }
 
 function openSavedStory(idx){
-  const saved=JSON.parse(localStorage.getItem('wq-saved-stories')||'[]');
-  const s=saved[idx];
+  const s=getSavedStories()[idx];
+  if(!s) return;
   document.getElementById('story-list-view').style.display='none';
   const reader=document.getElementById('story-reader');
   reader.style.display='block';
   document.getElementById('reader-title').textContent=s.icon+' '+s.title;
-  document.getElementById('reader-body').innerHTML=s.text;
+  const text=s.plain ? s.text : s.text.replace(/<\/p\s*>/gi,'\n').replace(/<[^>]*>/g,'');
+  renderText(byId('reader-body'),text);
   document.getElementById('reader-words').innerHTML='';
   document.getElementById('reader-score-txt').textContent='Your very own forged story ✨';
   document.getElementById('reading-bar').style.width='0%';
@@ -1307,6 +1331,7 @@ let placedWords=[];
 let selectedCells=[];
 let foundWordsSet=new Set();
 let huntScore=0;
+let huntRound=0;
 let isSelecting=false;
 let startCell=null;
 
@@ -1323,6 +1348,7 @@ function selectDiff(el,diff){
 }
 
 function startWordHunt(){
+  huntRound++;
   document.getElementById('game-start').style.display='none';
   document.getElementById('game-play').style.display='block';
   document.getElementById('win-screen').classList.remove('show');
@@ -1336,6 +1362,7 @@ function startWordHunt(){
 }
 
 function quitGame(){
+  huntRound++;
   document.getElementById('game-start').style.display='block';
   document.getElementById('game-play').style.display='none';
   document.getElementById('win-screen').classList.remove('show');
@@ -1370,6 +1397,17 @@ function buildGrid(){
     }
   });
 
+  // If random placement missed a target, place every word on its own shuffled row.
+  if(placedWords.length!==words.length){
+    grid=Array.from({length:gridSize},()=>Array(gridSize).fill(''));
+    placedWords=[];
+    const rows=Array.from({length:gridSize},(_,i)=>i);
+    for(let i=rows.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [rows[i],rows[j]]=[rows[j],rows[i]];
+    }
+    words.forEach((word,i)=>placeWord(word,rows[i],Math.floor(Math.random()*(gridSize-word.length+1)),[0,1]));
+  }
   // Fill blanks
   const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   for(let r=0;r<gridSize;r++)
@@ -1397,43 +1435,99 @@ function placeWord(word,r,c,[dr,dc]){
   placedWords.push({word,cells});
 }
 
+const huntGrid=byId('word-grid');
+let huntPointer=null;
+let keyboardCell=null;
 function renderGrid(){
-  const container=document.getElementById('word-grid');
-  const cellSize=gridSize<=8?38:gridSize<=12?32:26;
-  container.style.gridTemplateColumns=`repeat(${gridSize},${cellSize}px)`;
-  container.innerHTML='';
-
+  huntPointer=null;
+  keyboardCell=null;
+  isSelecting=false;
+  clearSelection();
+  huntGrid.style.setProperty('--grid-max',gridSize===8?'328px':'490px');
+  huntGrid.style.gridTemplateColumns='repeat('+gridSize+',minmax(0,1fr))';
+  huntGrid.replaceChildren();
   for(let r=0;r<gridSize;r++){
     for(let c=0;c<gridSize;c++){
-      const cell=document.createElement('div');
+      const cell=document.createElement('button');
+      cell.type='button';
       cell.className='grid-cell';
       cell.textContent=grid[r][c];
-      cell.dataset.r=r; cell.dataset.c=c;
-      cell.style.width=cellSize+'px'; cell.style.height=cellSize+'px';
-      if(cellSize<32) cell.style.fontSize='0.72rem';
-
-      cell.addEventListener('pointerdown',(e)=>{
-        e.preventDefault();
-        isSelecting=true;
-        startCell=[+cell.dataset.r,+cell.dataset.c];
-        clearSelection();
-        cell.classList.add('selected');
-        selectedCells=[[+cell.dataset.r,+cell.dataset.c]];
-      });
-      cell.addEventListener('pointerenter',()=>{
-        if(!isSelecting) return;
-        highlightLine(startCell,[+cell.dataset.r,+cell.dataset.c]);
-      });
-      cell.addEventListener('pointerup',()=>{
-        if(isSelecting) checkSelection();
-        isSelecting=false;
-      });
-
-      container.appendChild(cell);
+      cell.dataset.r=r;
+      cell.dataset.c=c;
+      cell.tabIndex=r===0&&c===0 ? 0 : -1;
+      cell.setAttribute('aria-label',grid[r][c]+', row '+(r+1)+', column '+(c+1));
+      huntGrid.appendChild(cell);
     }
   }
-  document.addEventListener('pointerup',()=>{ if(isSelecting){ checkSelection(); isSelecting=false; } },{once:false});
 }
+const cellPosition=cell=>[Number(cell.dataset.r),Number(cell.dataset.c)];
+const cellAtPointer=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('.grid-cell');
+huntGrid.addEventListener('pointerdown',e=>{
+  const cell=e.target.closest('.grid-cell');
+  if(!cell||!e.isPrimary||e.button!==0||huntPointer!==null) return;
+  e.preventDefault();
+  keyboardCell=null;
+  huntPointer=e.pointerId;
+  isSelecting=true;
+  startCell=cellPosition(cell);
+  highlightLine(startCell,startCell);
+  huntGrid.setPointerCapture(e.pointerId);
+});
+huntGrid.addEventListener('pointermove',e=>{
+  if(huntPointer!==e.pointerId) return;
+  const cell=cellAtPointer(e);
+  if(cell&&huntGrid.contains(cell)) highlightLine(startCell,cellPosition(cell));
+});
+huntGrid.addEventListener('pointerup',e=>{
+  if(huntPointer!==e.pointerId) return;
+  const cell=cellAtPointer(e);
+  huntPointer=null;
+  isSelecting=false;
+  if(cell&&huntGrid.contains(cell)){
+    highlightLine(startCell,cellPosition(cell));
+    checkSelection();
+  }else clearSelection();
+});
+function cancelHuntPointer(e){
+  if(huntPointer!==e.pointerId) return;
+  huntPointer=null;
+  isSelecting=false;
+  clearSelection();
+  byId('selection-hint').textContent='';
+}
+huntGrid.addEventListener('pointercancel',cancelHuntPointer);
+huntGrid.addEventListener('lostpointercapture',cancelHuntPointer);
+huntGrid.addEventListener('keydown',e=>{
+  const cell=e.target.closest('.grid-cell');
+  if(!cell) return;
+  const [r,c]=cellPosition(cell);
+  const moves={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+  if(moves[e.key]){
+    e.preventDefault();
+    const [dr,dc]=moves[e.key];
+    const next=getCell(r+dr,c+dc);
+    if(next){
+      cell.tabIndex=-1;
+      next.tabIndex=0;
+      next.focus();
+      if(keyboardCell) highlightLine(keyboardCell,cellPosition(next));
+    }
+  }else if(e.key==='Enter'||e.key===' '){
+    e.preventDefault();
+    if(keyboardCell){
+      highlightLine(keyboardCell,[r,c]);
+      keyboardCell=null;
+      checkSelection();
+    }else{
+      keyboardCell=[r,c];
+      highlightLine(keyboardCell,keyboardCell);
+    }
+  }else if(e.key==='Escape'){
+    keyboardCell=null;
+    clearSelection();
+    byId('selection-hint').textContent='';
+  }
+});
 
 function getCell(r,c){ return document.querySelector(`[data-r="${r}"][data-c="${c}"]`); }
 
@@ -1446,6 +1540,7 @@ function clearSelection(){
 
 function highlightLine([r1,c1],[r2,c2]){
   clearSelection();
+  byId('selection-hint').textContent='';
   const dr=Math.sign(r2-r1), dc=Math.sign(c2-c1);
   const len=Math.max(Math.abs(r2-r1),Math.abs(c2-c1));
   const cells=[];
@@ -1463,7 +1558,7 @@ function highlightLine([r1,c1],[r2,c2]){
 }
 
 function checkSelection(){
-  if(selectedCells.length<2){ clearSelection(); return; }
+  if(selectedCells.length<2){ clearSelection(); byId('selection-hint').textContent=''; return; }
   const word=selectedCells.map(([r,c])=>grid[r][c]).join('');
   const wordRev=word.split('').reverse().join('');
 
@@ -1493,7 +1588,9 @@ function checkSelection(){
     else{spawnParticles(window.innerWidth/2,200,10);}
 
     if(foundWordsSet.size===placedWords.length){
+      const round=huntRound;
       setTimeout(()=>{
+        if(round!==huntRound) return;
         document.getElementById('game-play').style.display='none';
         document.getElementById('win-screen').classList.add('show');
         spawnParticles(window.innerWidth/2, window.innerHeight/2, 20);
@@ -1508,7 +1605,7 @@ function checkSelection(){
 function renderWordBank(){
   const wb=document.getElementById('hunt-word-bank');
   wb.innerHTML='';
-  WORD_SETS[currentCat].words.forEach(w=>{
+  placedWords.forEach(({word:w})=>{
     const span=document.createElement('span');
     span.className='word-tag';
     span.id='htag-'+w;
@@ -1540,10 +1637,9 @@ const COLORS=[
 ];
 
 function initCanvas(){
-  const wrap=document.getElementById('canvas-wrap');
-  const w=wrap.clientWidth||600;
-  canvas.width=w;
-  canvas.height=Math.min(w*0.65,400);
+  // A fixed backing surface scales with the layout without cropping on rotation.
+  canvas.width=1200;
+  canvas.height=800;
   ctx.fillStyle='#f8f4ff';
   ctx.fillRect(0,0,canvas.width,canvas.height);
 
@@ -1641,15 +1737,8 @@ canvas.addEventListener('pointermove',e=>{
 });
 
 canvas.addEventListener('pointerup',()=>{ drawing=false; });
+canvas.addEventListener('pointercancel',()=>{ drawing=false; });
 canvas.addEventListener('pointerleave',()=>{ drawing=false; });
-
-window.addEventListener('resize',()=>{
-  const imageData=ctx.getImageData(0,0,canvas.width,canvas.height);
-  const wrap=document.getElementById('canvas-wrap');
-  canvas.width=wrap.clientWidth||600;
-  canvas.height=Math.min(canvas.width*0.65,400);
-  ctx.putImageData(imageData,0,0);
-});
 
 initCanvas();
 
@@ -1657,13 +1746,16 @@ initCanvas();
 function toggleTheme() {
   const light = document.body.classList.toggle('light-mode');
   document.getElementById('theme-toggle').textContent = light ? '🌙 Dark' : '☀️ Light';
-  localStorage.setItem('wq-theme', light ? 'light' : 'dark');
+  try{localStorage.setItem('wq-theme', light ? 'light' : 'dark');}catch{}
 }
 
-if (localStorage.getItem('wq-theme') === 'light') {
+let savedTheme;
+try{savedTheme=localStorage.getItem('wq-theme');}catch{}
+if (savedTheme === 'light') {
   document.body.classList.add('light-mode');
   document.getElementById('theme-toggle').textContent = '🌙 Dark';
 }
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script>
 
 </body>
