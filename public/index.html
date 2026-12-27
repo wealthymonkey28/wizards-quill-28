@@ -544,8 +544,8 @@ body.light-mode .cat-btn.selected { background: rgba(245,200,66,0.15); color: va
 body.light-mode .sc-info .sc-title { color: #1a1a3e; }
 body.light-mode .reader-title { color: var(--gold2); }
 
-#word-grid { width: min(100%, var(--grid-max, 480px)); gap: clamp(1px, .6vw, 3px); touch-action: none; }
-.grid-cell { width: 100%; height: auto; aspect-ratio: 1; min-width: 0; padding: 0; font-size: clamp(.6rem, 2.3vw, .85rem); }
+#word-grid { width: min(100%, var(--grid-max, 480px)); gap: clamp(1px, .6vw, 3px); touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.grid-cell { width: 100%; height: auto; aspect-ratio: 1; min-width: 0; padding: 0; font-size: clamp(.6rem, 2.3vw, .85rem); touch-action: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .grid-cell:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 .saved-story-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: .5rem; }
 .saved-story-row .story-card { text-align: left; min-width: 0; width: 100%; }
@@ -720,11 +720,12 @@ body.light-mode .reader-title { color: var(--gold2); }
 
     <div class="word-bank" id="hunt-word-bank"></div>
 
+    <p style="font-size:0.8rem;line-height:1.5;color:var(--silver);margin:.8rem 0 0;">Drag across a word, or tap its first and last letters.</p>
     <div class="word-grid-wrap">
       <div id="word-grid"></div>
     </div>
 
-    <div id="selection-hint" style="min-height:1.5rem;margin-top:0.5rem;font-size:0.85rem;color:var(--silver);font-style:italic;"></div>
+    <div id="selection-hint" role="status" aria-live="polite" style="min-height:1.5rem;margin-top:0.5rem;font-size:0.85rem;color:var(--silver);font-style:italic;"></div>
   </div>
 
   <div class="glass win-screen" id="win-screen">
@@ -1358,11 +1359,12 @@ function startWordHunt(){
   document.getElementById('game-title-disp').textContent=WORD_SETS[currentCat].label;
   buildGrid();
   renderWordBank();
-  document.getElementById('game-play').scrollIntoView({behavior:'smooth'});
+  document.getElementById('game-play').scrollIntoView({behavior:'instant',block:'start'});
 }
 
 function quitGame(){
   huntRound++;
+  resetHuntSelection();
   document.getElementById('game-start').style.display='block';
   document.getElementById('game-play').style.display='none';
   document.getElementById('win-screen').classList.remove('show');
@@ -1437,12 +1439,21 @@ function placeWord(word,r,c,[dr,dc]){
 
 const huntGrid=byId('word-grid');
 let huntPointer=null;
+let huntLastCell=null;
+let huntOrigin=null;
+let huntMoved=false;
+let tapAnchor=null;
 let keyboardCell=null;
 function renderGrid(){
   huntPointer=null;
+  huntLastCell=null;
+  huntOrigin=null;
+  huntMoved=false;
+  tapAnchor=null;
   keyboardCell=null;
   isSelecting=false;
   clearSelection();
+  byId('selection-hint').textContent='';
   huntGrid.style.setProperty('--grid-max',gridSize===8?'328px':'490px');
   huntGrid.style.gridTemplateColumns='repeat('+gridSize+',minmax(0,1fr))';
   huntGrid.replaceChildren();
@@ -1461,42 +1472,119 @@ function renderGrid(){
   }
 }
 const cellPosition=cell=>[Number(cell.dataset.r),Number(cell.dataset.c)];
-const cellAtPointer=e=>document.elementFromPoint(e.clientX,e.clientY)?.closest('.grid-cell');
-huntGrid.addEventListener('pointerdown',e=>{
-  const cell=e.target.closest('.grid-cell');
-  if(!cell||!e.isPrimary||e.button!==0||huntPointer!==null) return;
-  e.preventDefault();
+const sameCell=(a,b)=>!!a&&!!b&&a[0]===b[0]&&a[1]===b[1];
+// Use coordinates as well as hit testing. A fingertip can land in the CSS
+// gap between buttons, especially on a small iPhone grid.
+function cellAtPointer(e){
+  const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest('.grid-cell');
+  if(hit&&huntGrid.contains(hit)) return cellPosition(hit);
+  const rect=huntGrid.getBoundingClientRect();
+  if(!rect.width||!rect.height||e.clientX<rect.left||e.clientX>rect.right||
+    e.clientY<rect.top||e.clientY>rect.bottom) return null;
+  const r=Math.min(gridSize-1,Math.max(0,Math.floor((e.clientY-rect.top)/rect.height*gridSize)));
+  const c=Math.min(gridSize-1,Math.max(0,Math.floor((e.clientX-rect.left)/rect.width*gridSize)));
+  return [r,c];
+}
+function beginHunt(id,origin,x,y){
+  if(!origin||huntPointer!==null) return false;
   keyboardCell=null;
-  huntPointer=e.pointerId;
+  huntPointer=id;
   isSelecting=true;
-  startCell=cellPosition(cell);
-  highlightLine(startCell,startCell);
-  huntGrid.setPointerCapture(e.pointerId);
-});
-huntGrid.addEventListener('pointermove',e=>{
-  if(huntPointer!==e.pointerId) return;
-  const cell=cellAtPointer(e);
-  if(cell&&huntGrid.contains(cell)) highlightLine(startCell,cellPosition(cell));
-});
-huntGrid.addEventListener('pointerup',e=>{
-  if(huntPointer!==e.pointerId) return;
-  const cell=cellAtPointer(e);
+  startCell=origin;
+  huntLastCell=origin;
+  huntOrigin=[x,y];
+  huntMoved=false;
+  highlightLine(tapAnchor||origin,origin);
+  return true;
+}
+function moveHunt(id,point){
+  if(huntPointer!==id) return;
+  const pos=cellAtPointer(point);
+  if(!pos) return;
+  huntLastCell=pos;
+  if(!sameCell(startCell,pos)&&Math.hypot(point.clientX-huntOrigin[0],point.clientY-huntOrigin[1])>5) huntMoved=true;
+  if(huntMoved){
+    tapAnchor=null;
+    highlightLine(startCell,pos);
+  }
+}
+function finishHunt(id,point){
+  if(huntPointer!==id) return;
+  const end=cellAtPointer(point)||huntLastCell;
+  const dragged=huntMoved||(!sameCell(startCell,end)&&Math.hypot(point.clientX-huntOrigin[0],point.clientY-huntOrigin[1])>5);
+  const chosen=dragged?end:startCell;
   huntPointer=null;
+  huntLastCell=null;
+  huntOrigin=null;
   isSelecting=false;
-  if(cell&&huntGrid.contains(cell)){
-    highlightLine(startCell,cellPosition(cell));
+  if(!chosen) return resetHuntSelection();
+  if(dragged){
+    tapAnchor=null;
+    highlightLine(startCell,chosen);
     checkSelection();
-  }else clearSelection();
-});
-function cancelHuntPointer(e){
-  if(huntPointer!==e.pointerId) return;
+  }else if(tapAnchor){
+    const anchor=tapAnchor;
+    tapAnchor=null;
+    if(sameCell(anchor,chosen)) return resetHuntSelection();
+    highlightLine(anchor,chosen);
+    checkSelection();
+  }else{
+    tapAnchor=chosen;
+    highlightLine(chosen,chosen);
+    byId('selection-hint').textContent=grid[chosen[0]][chosen[1]]+' — tap the last letter';
+  }
+}
+function resetHuntSelection(){
   huntPointer=null;
+  huntLastCell=null;
+  huntOrigin=null;
+  huntMoved=false;
   isSelecting=false;
+  tapAnchor=null;
+  keyboardCell=null;
   clearSelection();
   byId('selection-hint').textContent='';
 }
-huntGrid.addEventListener('pointercancel',cancelHuntPointer);
-huntGrid.addEventListener('lostpointercapture',cancelHuntPointer);
+// iOS touch input uses the touch identifier and the actual final contact
+// coordinates rather than relying on pointer capture. Keep touch and
+// mouse/pen handlers separate to avoid committing the same gesture twice.
+const usesTouchEvents=typeof TouchEvent!=='undefined';
+const touchKey=t=>'touch-'+t.identifier;
+const activeTouch=e=>Array.from(e.changedTouches).find(t=>touchKey(t)===huntPointer);
+huntGrid.addEventListener('touchstart',e=>{
+  const t=e.changedTouches[0];
+  const cell=e.target.closest('.grid-cell');
+  if(t&&beginHunt(touchKey(t),cell?cellPosition(cell):cellAtPointer(t),t.clientX,t.clientY)){
+    if(e.cancelable)e.preventDefault();
+  }
+},{passive:false});
+document.addEventListener('touchmove',e=>{
+  const t=activeTouch(e);
+  if(!t)return;
+  if(e.cancelable)e.preventDefault();
+  moveHunt(touchKey(t),t);
+},{passive:false});
+document.addEventListener('touchend',e=>{
+  const t=activeTouch(e);
+  if(!t)return;
+  if(e.cancelable)e.preventDefault();
+  finishHunt(touchKey(t),t);
+},{passive:false});
+document.addEventListener('touchcancel',e=>{
+  if(activeTouch(e)) resetHuntSelection();
+});
+huntGrid.addEventListener('pointerdown',e=>{
+  if((e.pointerType==='touch'&&usesTouchEvents)||e.isPrimary===false||(e.pointerType==='mouse'&&e.button!==0)) return;
+  if(beginHunt(e.pointerId,cellAtPointer(e),e.clientX,e.clientY)){
+    e.preventDefault();
+    try{huntGrid.setPointerCapture(e.pointerId);}catch{}
+  }
+});
+document.addEventListener('pointermove',e=>moveHunt(e.pointerId,e));
+document.addEventListener('pointerup',e=>finishHunt(e.pointerId,e));
+document.addEventListener('pointercancel',e=>{
+  if(huntPointer===e.pointerId) resetHuntSelection();
+});
 huntGrid.addEventListener('keydown',e=>{
   const cell=e.target.closest('.grid-cell');
   if(!cell) return;
@@ -1514,6 +1602,7 @@ huntGrid.addEventListener('keydown',e=>{
     }
   }else if(e.key==='Enter'||e.key===' '){
     e.preventDefault();
+    tapAnchor=null;
     if(keyboardCell){
       highlightLine(keyboardCell,[r,c]);
       keyboardCell=null;
@@ -1523,9 +1612,7 @@ huntGrid.addEventListener('keydown',e=>{
       highlightLine(keyboardCell,keyboardCell);
     }
   }else if(e.key==='Escape'){
-    keyboardCell=null;
-    clearSelection();
-    byId('selection-hint').textContent='';
+    resetHuntSelection();
   }
 });
 
@@ -1558,20 +1645,14 @@ function highlightLine([r1,c1],[r2,c2]){
 }
 
 function checkSelection(){
-  if(selectedCells.length<2){ clearSelection(); byId('selection-hint').textContent=''; return; }
+  if(selectedCells.length<2){ clearSelection(); byId('selection-hint').textContent='Select the first and last letters in a straight line.'; return; }
   const word=selectedCells.map(([r,c])=>grid[r][c]).join('');
   const wordRev=word.split('').reverse().join('');
 
-  let found=null;
-  placedWords.forEach(pw=>{
-    if((pw.word===word||pw.word===wordRev)&&!foundWordsSet.has(pw.word)){
-      // verify cells match
-      const cellsStr=selectedCells.map(c=>c.join(',')).join('|');
-      const pwStr=pw.cells.map(c=>c.join(',')).join('|');
-      const pwRevStr=[...pw.cells].reverse().map(c=>c.join(',')).join('|');
-      if(cellsStr===pwStr||cellsStr===pwRevStr) found=pw.word;
-    }
-  });
+  // Count any straight-line occurrence of an unfound target word. Random
+  // filler letters or intersections can legitimately create a second copy.
+  const matching=placedWords.find(pw=>pw.word===word||pw.word===wordRev);
+  const found=matching&&!foundWordsSet.has(matching.word)?matching.word:null;
 
   if(found){
     foundWordsSet.add(found);
@@ -1596,10 +1677,11 @@ function checkSelection(){
         spawnParticles(window.innerWidth/2, window.innerHeight/2, 20);
       },500);
     }
+    byId('selection-hint').textContent='Found '+found+'! +'+(found.length*10)+' points';
   } else {
     clearSelection();
+    byId('selection-hint').textContent=matching?'You already found '+matching.word+'.':'That word is not in the word bank. Try again!';
   }
-  document.getElementById('selection-hint').textContent='';
 }
 
 function renderWordBank(){
